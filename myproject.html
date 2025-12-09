@@ -1,0 +1,205 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe Management System</title>
+
+    <style>
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f5f5f5;
+            padding: 25px;
+        }
+        .page {
+            width: 90%;
+            max-width: 750px;
+            background: white;
+            padding: 25px;
+            margin: 40px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            margin-top: 15px;
+            background: #b5651d;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 8px;
+        }
+        .btn:hover {
+            background: #8b4c15;
+        }
+        label {
+            font-size: 16px;
+            display: block;
+            margin-top: 12px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 15px;
+        }
+        .menu-box {
+            background: #fff6e6;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e0c9a6;
+        }
+        .menu-box h3 {
+            margin-bottom: 10px;
+            color: #b5651d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ccc;
+        }
+        th {
+            background: #b5651d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ---------------- HOME SECTION ---------------- -->
+<div class="page" id="home">
+    <h1>☕Vibrew</h1>
+
+    <a class="btn" href="#menu">View Menu</a>
+    <a class="btn" href="#order">Place Order</a>
+    <a class="btn" href="#bill">View Sample Bill</a>
+</div>
+
+
+<!-- ---------------- MENU SECTION ---------------- -->
+<div class="page" id="menu">
+    <h2>🍽️ Cafe Menu</h2>
+
+    <div class="menu-items">
+        <div class="menu-box">
+            <h3>Cold Coffee</h3><p>₹120</p>
+        </div>
+
+        <div class="menu-box">
+            <h3>Hot Coffee</h3><p>₹90</p>
+        </div>
+
+        <div class="menu-box">
+            <h3>Sandwich</h3><p>₹150</p>
+        </div>
+
+        <div class="menu-box">
+            <h3>Veg Burger</h3><p>₹130</p>
+        </div>
+
+        <div class="menu-box">
+            <h3>Pizza Slice</h3><p>₹200</p>
+        </div>
+
+        <div class="menu-box">
+            <h3>Pasta</h3><p>₹180</p>
+        </div>
+    </div>
+
+    <a class="btn" href="#home">Back to Home</a>
+</div>
+
+
+<!-- ---------------- ORDER SECTION ---------------- -->
+<div class="page" id="order">
+    <h2>📝 Place Your Order</h2>
+
+    <form>
+
+        <label>Customer Name</label>
+        <input type="text" placeholder="Enter name">
+
+        <label>Select Item</label>
+        <select>
+            <option>Cold Coffee - ₹120</option>
+            <option>Hot Coffee - ₹90</option>
+            <option>Sandwich - ₹150</option>
+            <option>Veg Burger - ₹130</option>
+            <option>Pizza Slice - ₹200</option>
+            <option>Pasta - ₹180</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" placeholder="Enter quantity">
+
+        <label>Special Instructions</label>
+        <textarea placeholder="Any extra notes..." maxlength="40"></textarea>
+
+        <a class="btn" href="#bill">Submit Order</a>
+
+    </form>
+
+    <a class="btn" href="#home">Back to Home</a>
+</div>
+
+
+<!-- ---------------- BILL SECTION ---------------- -->
+<div class="page" id="bill">
+    <h2>🧾 Customer Bill</h2>
+
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Rate</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+
+        <tr>
+            <td>Cold Coffee</td>
+            <td>₹120</td>
+            <td>2</td>
+            <td>₹240</td>
+        </tr>
+
+        <tr>
+            <td>Sandwich</td>
+            <td>₹150</td>
+            <td>1</td>
+            <td>₹150</td>
+        </tr>
+
+        <tr>
+            <th colspan="3">Grand Total</th>
+            <th>₹390</th>
+        </tr>
+    </table>
+
+    <a class="btn" href="#home">Back to Home</a>
+</div>
+
+</body>
+</html>
+   

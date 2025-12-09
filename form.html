@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Management System</title>
+
+<style>
+    body {margin: 0; font-family: Arial, sans-serif; background: #f4ebe2;}
+
+    /* NAVBAR */
+    .navbar {width: 100%; background: #5a3825; color: white; padding: 15px 20px; display: flex; 
+    justify-content: space-between; align-items: center;}
+
+    .navbar .logo {font-size: 22px; font-weight: bold;}
+
+    .navbar .login-btn {background: white; color: #5a3825; padding: 8px 16px; text-decoration: none; border-radius: 5px;
+    font-weight: bold;}
+
+    .navbar .login-btn:hover {background: #e4d3c4;}
+
+    /* MAIN BOX */
+    .container {width: 380px; margin: 80px auto; background: white; padding: 30px; border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);}
+
+    .tabs {display: flex; justify-content: space-around; margin-bottom: 20px;}
+
+    .tabs label {font-weight: bold; cursor: pointer; font-size: 18px;}
+
+    input[type="radio"] {display: none;}
+
+    /* FORM SWITCHING */
+    #login:checked ~ .forms .login-form {display: block;}
+    
+    #signup:checked ~ .forms .signup-form {display: block;}
+
+    .forms form {display: none;}
+
+    .forms input {width: 100%; padding: 10px; margin: 8px 0; border: 1px solid gray; border-radius: 6px;}
+
+    .forms button {width: 100%; padding: 12px; background: #5a3825; color: white; border: none; border-radius: 6px;
+    font-size: 16px; cursor: pointer;}
+
+    .forms button:hover {background: #7a4d2e;}
+
+</style>
+</head>
+<body>
+<form action="myproject.html" method="get">
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">☕VIBREW</div>
+    <a href="#" class="login-btn">Login</a>
+</div>
+
+<!-- LOGIN / SIGNUP BOX -->
+<div class="container">
+    <input type="radio" name="tabs" id="login" checked>
+    <input type="radio" name="tabs" id="signup">
+
+    <div class="tabs">
+        <label for="login">Login</label>
+        <label for="signup">Sign Up</label>
+    </div>
+
+    <div class="forms">
+        <!-- LOGIN FORM -->
+        <form class="login-form">
+            <h2>Login</h2>
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <button>Login</button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form class="signup-form">
+            <h2>Create Account</h2>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Create Username" required>
+            <input type="password" placeholder="Create Password" required>
+            <input type="date" placeholder="Birthday" required>
+            <label>Address:</label> <textarea minlength="20" maxlength="50"></textarea>
+            <button>Sign Up</button>
+        </form>   
+            
+    </div>
+</div>
+</form>
+
+</body>
+</html>

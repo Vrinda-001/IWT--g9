@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIBREW Café</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    background:#f8f3ec;
+    color:#4b3b2f;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    width:100%;
+    background:#3e2723;
+    padding:20px 0;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+    letter-spacing:1px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ffcc80;
+}
+
+/* ===== HEADER ===== */
+header{
+    height:90vh;
+    background:url('cafeimage.jpg') center/cover no-repeat;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* VIBREW text on cup */
+.cup-text{
+    position:absolute;
+    top:57%;
+    left:44%;
+    transform:translate(-50%, -50%);
+    font-size:40px;
+    font-weight:900;
+    color:white;
+    text-shadow:2px 2px 5px #000;
+}
+
+/* tagline moved to top-right */
+.tagline{
+    position:absolute;
+    top:40px;
+    right:50px;
+    font-size:28px;
+    font-weight:600;
+    color:white;
+    text-shadow:2px 2px 10px #000;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* ===== SECTION HEADINGS ===== */
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin:60px 0 20px;
+    font-weight:600;
+}
+
+/* ===== MENU SECTION ===== */
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:20px 40px;
+}
+
+.item{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.item:hover{
+    transform:translateY(-10px);
+}
+
+.item img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.item h3{
+    margin-top:15px;
+    font-size:22px;
+}
+
+.item p{
+    font-size:16px;
+    margin:10px 0;
+}
+
+.price{
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* ===== SPECIAL OFFERS ===== */
+.special-offers{
+    padding:40px;
+    background:#ffe8d6;
+    border-radius:20px;
+    margin:40px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.offer{
+    margin:20px 0;
+    padding:20px;
+    background:#fff3e0;
+    border-left:5px solid #ff8a65;
+    border-radius:10px;
+}
+
+/* ===== BILLING SYSTEM ===== */
+.billing{
+    padding:40px;
+    background:white;
+    margin:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.billing input, .billing select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #c7b9a5;
+}
+
+button{
+    padding:12px 25px;
+    background:#3e2723;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#6d4c41;
+}
+
+/* ===== BIRTHDAY DISCOUNT ===== */
+.birthday{
+    background:#fff3cd;
+    padding:30px;
+    margin:40px;
+    border-radius:20px;
+    border:2px dashed #ff6f00;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#3e2723;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#offers">Special Offers</a></li>
+        <li><a href="#bill">Billing</a></li>
+    </ul>
+</nav>
+
+<!-- HEADER WITH CUP IMAGE + TEXT -->
+<header id="home">
+    <div class="cup-text">VIBREW</div>
+    <div class="tagline">Where every sip feels like home ☕✨</div>
+</header>
+
+<!-- REST OF PAGE BELOW (MENU, OFFERS, BILLING...) -->
+<!-- unchanged content -->
+
+</body>
+</html>

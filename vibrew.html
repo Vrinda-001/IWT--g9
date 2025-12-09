@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vibrew Cafe — Coffee, Pastries & Good Vibes</title>
+<style>
+  :root{
+    --bg:#f4ebe2;
+    --accent:#6b3f2d;
+    --accent-2:#8a5a41;
+    --card:#fff;
+    --muted:#7a6a5f;
+    --success:#2f8f4a;
+    --danger:#c94a4a;
+    --glass: rgba(255,255,255,0.85);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#fbf6f2 0%, #f1e8df 100%);
+    color:#2b2b2b;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px; gap:12px;
+    background:linear-gradient(180deg, rgba(107,63,45,0.98), rgba(107,63,45,0.95));
+    color:white;
+    box-shadow:0 6px 18px rgba(107,63,45,0.12);
+  }
+  .brand{display:flex; gap:12px; align-items:center; font-weight:700;}
+  .brand .logo{
+    width:44px;height:44px;border-radius:8px;
+    background: radial-gradient(circle at 30% 30%, #ffd9b3, #b36b3f);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#5a2b12;
+    box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  }
+  nav .links{display:flex; gap:16px; align-items:center;}
+  nav a{color:rgba(255,255,255,0.95); text-decoration:none; font-weight:600;}
+  .cta{background:white;color:var(--accent); padding:8px 12px;border-radius:8px; font-weight:700;}
+  .cta:hover{opacity:0.95; transform:translateY(-2px);}
+
+  /* layout */
+  .wrap{max-width:1200px;margin:36px auto;padding:0 20px;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+  @media (max-width:980px){ .wrap{grid-template-columns:1fr; padding-bottom:80px} .cart-side{position:fixed; right:12px; bottom:12px; z-index:40} .cart-minibtn{display:flex} }
+  .main{background:transparent}
+  .hero{
+    display:flex; gap:28px; align-items:center; background:var(--card); padding:28px;border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,0.06);
+  }
+  .hero-left{flex:1}
+  .headline{font-size:28px; margin:0 0 10px; color:var(--accent)}
+  .tag{color:var(--muted); margin-bottom:16px}
+  .btn-row{display:flex; gap:12px}
+  .btn{background:var(--accent); color:white; padding:10px 14px;border-radius:10px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:8px}
+  .btn.secondary{background:transparent;border:2px solid var(--accent); color:var(--accent)}
+  .coffee-cup{width:180px;height:160px;display:flex;align-items:center;justify-content:center; background:linear-gradient(180deg,#fffaf6,#fff1e6); border-radius:16px; position:relative; box-shadow:0 10px 30px rgba(107,63,45,0.08);}
+
+  /* steam animation */
+  .steam{position:absolute; top:18px; right:18px; width:46px; height:80px; pointer-events:none}
+  .steam span{position:absolute; left:50%; transform:translateX(-50%); width:8px; height:20px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.2)); opacity:0.9; filter:blur(6px); animation:rise 3s infinite;}
+  .steam span:nth-child(2){left:40%; animation-delay:.6s}
+  .steam span:nth-child(3){left:60%; animation-delay:1.2s}
+  @keyframes rise{0%{transform:translate(-50%,12px) scale(0.6) rotate(-6deg);opacity:0}50%{opacity:0.8}100%{transform:translate(-50%,-40px) scale(1.15) rotate(6deg); opacity:0}}
+
+  /* menu */
+  .section-title{display:flex; align-items:center; justify-content:space-between; margin:18px 0 10px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(1,1fr)}}
+  .card{background:var(--card); padding:12px; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,0.04); display:flex; gap:12px; align-items:center; transition:transform .18s ease, box-shadow .18s ease;}
+  .card:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,0.08)}
+  .card img{width:84px;height:84px; object-fit:cover; border-radius:10px; cursor:pointer}
+  .card .meta{flex:1}
+  .card h4{margin:0 0 6px; font-size:16px}
+  .price{font-weight:700; color:var(--accent-2)}
+  .add{background:var(--accent); color:white; padding:8px 10px; border-radius:8px; border:none; cursor:pointer; font-weight:700}
+  .add:active{transform:scale(.98)}
+
+  /* right side cart */
+  .cart-side{
+    position:relative;
+    background:linear-gradient(180deg, var(--glass), rgba(255,255,255,0.6));
+    padding:16px;border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    height:fit-content;
+  }
+  .cart-title{display:flex; align-items:center; justify-content:space-between; font-weight:800; margin-bottom:8px}
+  .cart-items{max-height:360px; overflow:auto; padding-right:6px}
+  .cart-item{display:flex; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.04)}
+  .mini{width:56px;height:48px;border-radius:8px;object-fit:cover}
+  .qty{display:flex; gap:6px; align-items:center}
+  .ctrl{background:#eee;border-radius:6px;padding:6px 8px; cursor:pointer; font-weight:700}
+  .summary{margin-top:12px}
+  .summary .row{display:flex; justify-content:space-between; margin:6px 0}
+  .checkout{margin-top:8px; background:var(--success); color:white; padding:10px; border-radius:10px; border:none; width:100%; font-weight:800; cursor:pointer}
+  .clear{background:transparent;color:var(--danger); border:2px solid rgba(201,74,74,0.12); padding:8px;width:100%; border-radius:10px;margin-top:8px; cursor:pointer}
+
+  /* modal */
+  .modal-back{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(12,12,12,0.45); z-index:1000}
+  .modal{width:92%; max-width:560px; background:var(--card); border-radius:12px; padding:18px; box-shadow:0 20px 50px rgba(0,0,0,0.25)}
+  .modal h3{margin:0 0 8px}
+  .modal .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .close{float:right; background:transparent;border:0;font-weight:800; font-size:20px; cursor:pointer}
+
+  /* images modal */
+  .img-modal img{width:100%; border-radius:8px}
+
+  /* footer / hours */
+  footer{margin-top:28px; text-align:center; color:var(--muted); padding:28px 0}
+
+  /* misc */
+  .muted{color:var(--muted)}
+  .badge{background:#fff6eb; color:var(--accent); padding:6px 8px;border-radius:999px; font-weight:800; font-size:12px}
+  .cart-minibtn{display:none; position:fixed; right:16px; bottom:16px; z-index:40}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="brand">
+    <div class="logo">V</div>
+    <div>
+      <div style="font-size:14px;opacity:.95">Vibrew</div>
+      <div style="font-size:11px; color:rgba(255,255,255,0.85); margin-top:-4px">Coffee · Pastries · Joy</div>
+    </div>
+  </div>
+
+  <nav class="links" aria-label="Main navigation">
+    <a href="#menu">Menu</a>
+    <a href="#hours">Open Hours</a>
+    <a href="#about">About</a>
+    <a role="button" id="openLogin" class="cta">Login / Sign up</a>
+  </nav>
+</header>
+
+<!-- LAYOUT -->
+<main class="wrap">
+
+  <div class="main">
+    <!-- HERO -->
+    <section class="hero" aria-label="hero">
+      <div class="hero-left">
+        <h1 class="headline">Fresh coffee, warm pastries — good vibes only ☕</h1>
+        <p class="tag">Visit Vibrew for signature lattes, house-baked muffins, and a cozy stay.</p>
+        <div class="btn-row">
+          <a class="btn" href="#menu">View Menu</a>
+          <a class="btn secondary" href="#hours">Opening Hours</a>
+        </div>
+        <div style="margin-top:14px" class="muted">New customers get <strong>10% off</strong> at checkout — just check "New customer" in cart.</div>
+      </div>
+
+      <div class="coffee-cup" aria-hidden="true">
+        <div style="width:120px; height:120px; border-radius:50%; background:linear-gradient(180deg,#4b2e25,#6b3f2d); box-shadow:inset 0 -6px 18px rgba(0,0,0,0.2)"></div>
+        <div class="steam" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" style="margin-top:18px">
+      <div class="section-title"><h3 style="margin:0">Our Menu</h3><div class="muted">Click item image to view</div></div>
+      <div class="grid" id="menuGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT / effect -->
+    <section id="about" style="margin-top:22px">
+      <div class="section-title"><h3 style="margin:0">Why Vibrew?</h3><div class="muted">small-batch roasts • house-made pastries</div></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+        <div style="flex:1; min-width:220px; background:var(--card); padding:14px; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,0.04)">
+          <h4 style="margin:0 0 8px">The Coffee Effect</h4>
+          <p class="muted" style="margin:0">Our baristas hand-pull espresso shots that highlight fruity acidity and chocolate notes. Try the house latte with a caramel swirl.</p>
+        </div>
+        <div style="flex:1; min-width:200px; background:var(--card); padding:14px; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,0.04)">
+          <h4 style="margin:0 0 8px">Atmosphere</h4>
+          <p class="muted" style="margin:0">Soft lighting, plants, and acoustic playlists — a little pause in your day.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="hours" style="margin-top:24px">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">
+        <div style="min-width:220px; background:var(--card); padding:12px;border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,0.04)">
+          <h4 style="margin:0 0 8px">Open Hours</h4>
+          <div class="muted">
+            Mon-Fri: 7:00 — 19:00<br>
+            Sat: 8:00 — 20:00<br>
+            Sun: 8:30 — 18:00
+          </div>
+        </div>
+        <div style="min-width:220px; background:var(--card); padding:12px;border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,0.04)">
+          <h4 style="margin:0 0 8px">Contact</h4>
+          <div class="muted">123 Brew Lane · vibrew@example.com · +91 99999 99999</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CART SIDE -->
+  <aside class="cart-side" role="region" aria-label="Cart and Checkout">
+    <div class="cart-title">
+      <div>
+        <div style="font-size:14px">Your Order</div>
+        <div class="muted" style="font-size:12px">Add items to your cart</div>
+      </div>
+      <div class="badge" id="itemsCount">0</div>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="muted" id="emptyMsg">No items yet — add something tasty!</div>
+    </div>
+
+    <div class="summary">
+      <div class="row"><div class="muted">Subtotal</div><div id="subtotal">₹0.00</div></div>
+      <div class="row"><div class="muted">Delivery</div><div id="delivery">₹0.00</div></div>
+      <div class="row"><div class="muted">Discount</div><div id="discount">-₹0.00</div></div>
+      <div class="row" style="font-weight:900; font-size:18px"><div>Total</div><div id="total">₹0.00</div></div>
+
+      <label style="display:flex; align-items:center; gap:10px; margin-top:10px; font-weight:600">
+        <input type="checkbox" id="newCustomer"/> I'm a new customer (10% off)
+      </label>
+
+      <button class="checkout" id="checkoutBtn">Checkout</button>
+      <button class="clear" id="clearCart">Clear cart</button>
+    </div>
+  </aside>
+
+</main>
+
+<!-- small cart floating on mobile -->
+<button class="cta cart-minibtn" id="openCartMini" style="display:none;">Cart (<span id="miniCount">0</span>)</button>
+
+<!-- MODALS -->
+<div class="modal-back" id="modalBack" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" id="closeModal">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- LOGIN/SIGNUP MODAL -->
+<div class="modal-back" id="authBack" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:420px">
+    <button class="close" id="closeAuth">&times;</button>
+    <div id="authContent">
+      <h3 id="authTitle">Login</h3>
+      <div style="margin-top:8px">
+        <input id="authEmail" placeholder="Email" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #ddd"/>
+        <input id="authPass" placeholder="Password" type="password" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #ddd"/>
+        <div style="display:flex; gap:8px">
+          <button class="btn" id="loginAction">Login</button>
+          <button class="btn secondary" id="switchToSign">Sign Up</button>
+        </div>
+        <div style="margin-top:10px;font-size:13px" class="muted">Signing up stores credentials locally in your browser for demo only (no backend).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+/* ===========================
+   Data - menu items
+   =========================== */
+const MENU = [
+  { id: 'c1', category:'Drinks', name:'House Latte', price:140, img:'https://images.unsplash.com/photo-1517686469429-8a85f0e27a85?auto=format&fit=crop&w=600&q=60', desc:'Velvety steamed milk with a signature espresso shot.' },
+  { id: 'c2', category:'Drinks', name:'Flat White', price:150, img:'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=600&q=60', desc:'Silky microfoam and double ristretto.' },
+  { id: 'c3', category:'Drinks', name:'Cappuccino', price:140, img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=60', desc:'Classic cappuccino with a dust of cocoa.' },
+  { id: 'c4', category:'Drinks', name:'Cold Brew', price:160, img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=60', desc:'Slow-steeped cold brew with smooth finish.' },
+  { id: 'p1', category:'Pastries', name:'Almond Croissant', price:120, img:'https://images.unsplash.com/photo-1542219550-6f1f9e8263fb?auto=format&fit=crop&w=600&q=60', desc:'Flaky, buttery, almond filled.' },
+  { id: 'p2', category:'Pastries', name:'Blueberry Muffin', price:90, img:'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=60', desc:'Bursting with berries, soft crumb.' },
+  { id: 'p3', category:'Pastries', name:'Chocolate Cookie', price:60, img:'https://images.unsplash.com/photo-1516893843922-86f4bfc6d7a4?auto=format&fit=crop&w=600&q=60', desc:'Crisp edges, gooey center.' },
+  { id: 'm1', category:'Muffins', name:'Banana Walnut Muffin', price:95, img:'https://images.unsplash.com/photo-1548065161-3a7c8f1a6f4f?auto=format&fit=crop&w=600&q=60', desc:'Made with ripe bananas and crunchy walnuts.' },
+  { id: 'm2', category:'Muffins', name:'Lemon Drizzle', price:90, img:'https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=600&q=60', desc:'Tangy lemon syrup glaze.' }
+];
+
+/* ===========================
+   Render menu
+   =========================== */
+const menuGrid = document.getElementById('menuGrid');
+MENU.forEach(item=>{
+  const card = document.createElement('article');
+  card.className='card';
+  card.innerHTML = `
+    <img src="${item.img}" alt="${item.name}" data-id="${item.id}" loading="lazy"/>
+    <div class="meta">
+      <h4>${item.name}</h4>
+      <div class="muted" style="font-size:13px">${item.desc}</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+        <div class="price">₹${item.price.toFixed(2)}</div>
+        <div>
+          <button class="add" data-id="${item.id}">Add</button>
+        </div>
+      </div>
+    </div>
+  `;
+  menuGrid.appendChild(card);
+});
+
+/* ===========================
+   Cart logic (front-end)
+   =========================== */
+let cart = {}; // id -> { item, qty }
+const cartItems = document.getElementById('cartItems');
+const itemsCount = document.getElementById('itemsCount');
+const subtotalEl = document.getElementById('subtotal');
+const deliveryEl = document.getElementById('delivery');
+const discountEl = document.getElementById('discount');
+const totalEl = document.getElementById('total');
+const emptyMsg = document.getElementById('emptyMsg');
+const miniCount = document.getElementById('miniCount');
+
+function format(v){ return '₹' + v.toFixed(2) }
+
+function recalc(){
+  const entries = Object.values(cart);
+  let subtotal = entries.reduce((s,e)=> s + e.item.price*e.qty, 0);
+  let delivery = subtotal > 0 && subtotal < 300 ? 20 : 0; // small delivery fee rule
+  let discount = 0;
+  const isNew = document.getElementById('newCustomer').checked || localStorage.getItem('vibrew_new_customer') === 'true';
+  if(isNew) discount = subtotal * 0.10;
+  let total = Math.max(0, subtotal + delivery - discount);
+  subtotalEl.textContent = format(subtotal);
+  deliveryEl.textContent = format(delivery);
+  discountEl.textContent = '-'+format(discount);
+  totalEl.textContent = format(total);
+  itemsCount.textContent = entries.reduce((s,e)=> s+e.qty,0);
+  miniCount && (miniCount.textContent = itemsCount.textContent);
+  if(entries.length===0){ emptyMsg.style.display='block'; } else { emptyMsg.style.display='none'; }
+  renderCartItems();
+}
+
+function renderCartItems(){
+  cartItems.innerHTML = '';
+  const entries = Object.values(cart);
+  if(entries.length===0){ cartItems.appendChild(emptyMsg); return; }
+  entries.forEach(({item,qty})=>{
+    const el = document.createElement('div');
+    el.className='cart-item';
+    el.innerHTML = `
+      <img src="${item.img}" alt="${item.name}" class="mini" />
+      <div style="flex:1">
+        <div style="font-weight:700">${item.name}</div>
+        <div style="font-size:13px" class="muted">₹${item.price.toFixed(2)} each</div>
+      </div>
+      <div style="text-align:right">
+        <div class="qty">
+          <button class="ctrl dec" data-id="${item.id}">-</button>
+          <div style="min-width:28px;text-align:center">${qty}</div>
+          <button class="ctrl inc" data-id="${item.id}">+</button>
+        </div>
+        <div style="margin-top:8px; font-weight:700">₹${(item.price*qty).toFixed(2)}</div>
+        <div style="margin-top:6px"><button class="clearItem" data-id="${item.id}" style="background:transparent;border:0;color:#c94a4a;cursor:pointer">Remove</button></div>
+      </div>
+    `;
+    cartItems.appendChild(el);
+  });
+
+  // attach handlers
+  cartItems.querySelectorAll('.inc').forEach(b=> b.onclick = (e)=>{ const id = b.dataset.id; cart[id].qty++; recalc(); });
+  cartItems.querySelectorAll('.dec').forEach(b=> b.onclick = (e)=>{ const id = b.dataset.id; cart[id].qty = Math.max(0, cart[id].qty-1); if(cart[id].qty===0) delete cart[id]; recalc(); });
+  cartItems.querySelectorAll('.clearItem').forEach(b=> b.onclick = (e)=>{ const id=b.dataset.id; delete cart[id]; recalc(); });
+}
+
+/* add to cart handlers */
+document.querySelectorAll('.add').forEach(btn=>{
+  btn.addEventListener('click', ()=> {
+    const id = btn.dataset.id;
+    const item = MENU.find(m=>m.id===id);
+    if(!cart[id]) cart[id] = { item: item, qty: 0 };
+    cart[id].qty++;
+    recalc();
+    // small visual feedback
+    btn.textContent = 'Added ✓';
+    setTimeout(()=> btn.textContent = 'Add', 700);
+  });
+});
+
+/* image click -> modal */
+const modalBack = document.getElementById('modalBack');
+const modalContent = document.getElementById('modalContent');
+document.querySelectorAll('#menuGrid img').forEach(img=>{
+  img.addEventListener('click', e=>{
+    const id = img.dataset.id;
+    const m = MENU.find(x=>x.id===id);
+    modalContent.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:center">
+        <img src="${m.img}" style="width:48%; border-radius:10px; object-fit:cover"/>
+        <div style="flex:1">
+          <h3 style="margin:0 0 8px">${m.name}</h3>
+          <div class="muted" style="margin-bottom:10px">${m.desc}</div>
+          <div style="font-weight:900; font-size:18px">₹${m.price.toFixed(2)}</div>
+          <div style="margin-top:12px"><button class="btn addToModal" data-id="${m.id}">Add to Cart</button></div>
+        </div>
+      </div>
+    `;
+    modalBack.style.display='flex';
+    // add handler for the modal add button
+    setTimeout(()=>{
+      const ab = modalContent.querySelector('.addToModal');
+      if(ab) ab.onclick = ()=>{ document.querySelector(`.add[data-id="${m.id}"]`).click(); modalBack.style.display='none'; }
+    },10);
+  });
+});
+document.getElementById('closeModal').onclick = ()=> modalBack.style.display='none';
+modalBack.onclick = (e)=> { if(e.target===modalBack) modalBack.style.display='none' }
+
+/* Checkout and clear */
+document.getElementById('clearCart').onclick = ()=> { cart = {}; recalc(); }
+document.getElementById('newCustomer').onchange = ()=>{
+  // if checked and user doesn't have new_customer flag in localStorage, show small hint
+  if(document.getElementById('newCustomer').checked) {
+    alert('10% discount applied for new customers!');
+  }
+  recalc();
+};
+
+/* Checkout flow - front-end only */
+document.getElementById('checkoutBtn').onclick = ()=>{
+  const entries = Object.values(cart);
+  if(entries.length===0){ alert('Add items to the cart first.'); return; }
+  const isNew = document.getElementById('newCustomer').checked || localStorage.getItem('vibrew_new_customer') === 'true';
+  // compute amounts
+  let subtotal = entries.reduce((s,e)=> s + e.item.price*e.qty, 0);
+  let delivery = subtotal>0 && subtotal<300 ? 20 : 0;
+  let discount = isNew ? subtotal*0.10 : 0;
+  let total = Math.max(0, subtotal + delivery - discount);
+  // for demo we ask for name & phone
+  const name = prompt('Enter your name for the order:');
+  if(!name) return alert('Checkout cancelled — name required.');
+  const phone = prompt('Phone number (optional):');
+  // mark new_customer as redeemed: if user used new customer checkbox, remember they used it
+  if(document.getElementById('newCustomer').checked) {
+    localStorage.setItem('vibrew_new_customer','true');
+  }
+  // show order summary
+  const cert = `Thank you, ${name}!\n\nOrder total: ₹${total.toFixed(2)}\nItems: ${entries.reduce((s,e)=>s+e.qty,0)}\n\nThis demo does not process payments.\n\n(Replace checkout behavior with your backend / payment gateway.)`;
+  alert(cert);
+  // simple post-checkout: clear cart
+  cart = {}; recalc();
+};
+
+/*======================
+  Login / Signup (front-end demo)
+  - Stores account in localStorage (vibrew_accounts)
+  - On signup: set 'vibrew_new_customer' for user to get 10% next checkout
+  ======================*/
+const authBack = document.getElementById('authBack');
+const authTitle = document.getElementById('authTitle');
+const authEmail = document.getElementById('authEmail');
+const authPass = document.getElementById('authPass');
+const loginAction = document.getElementById('loginAction');
+const switchToSign = document.getElementById('switchToSign');
+
+document.getElementById('openLogin').onclick = ()=> openAuth('login');
+document.getElementById('closeAuth').onclick = ()=> authBack.style.display='none';
+authBack.onclick = (e)=> { if(e.target===authBack) authBack.style.display='none' }
+
+function openAuth(mode='login'){
+  authBack.style.display='flex';
+  if(mode==='login'){ authTitle.textContent='Login'; loginAction.textContent='Login'; switchToSign.textContent='Sign Up'; }
+  else { authTitle.textContent='Sign Up'; loginAction.textContent='Create'; switchToSign.textContent='Back to Login'; }
+  authEmail.value=''; authPass.value='';
+  loginAction.onclick = (e)=> {
+    if(mode==='login') doLogin();
+    else doSignup();
+  }
+  switchToSign.onclick = ()=> {
+    if(mode==='login'){ openAuth('signup'); } else { openAuth('login'); }
+  }
+}
+
+function getAccounts(){
+  try { return JSON.parse(localStorage.getItem('vibrew_accounts')||'[]') } catch(e){ return [] }
+}
+function saveAccounts(arr){ localStorage.setItem('vibrew_accounts', JSON.stringify(arr)) }
+
+function doSignup(){
+  const email = authEmail.value.trim(), pass = authPass.value.trim();
+  if(!email || !pass){ alert('Enter email and password'); return; }
+  const accs = getAccounts();
+  if(accs.find(a=>a.email===email)){ alert('Account already exists — please login.'); return; }
+  accs.push({email:email, pass:pass});
+  saveAccounts(accs);
+  // mark new customer flag so they get 10% once
+  localStorage.setItem('vibrew_new_customer','true');
+  alert('Account created! You will receive 10% off as a new customer. Please log in now.');
+  openAuth('login');
+}
+
+function doLogin(){
+  const email = authEmail.value.trim(), pass = authPass.value.trim();
+  if(!email || !pass){ alert('Enter email and password'); return; }
+  const accs = getAccounts();
+  const found = accs.find(a=>a.email===email && a.pass===pass);
+  if(!found){ alert('Invalid credentials.'); return; }
+  alert('Logged in successfully! If you are a new customer, ensure "New customer" is checked in cart to receive discount.');
+  authBack.style.display='none';
+}
+
+/* small responsive behavior for cart mini button */
+function refreshMobileUI(){
+  if(window.innerWidth < 980){
+    document.querySelector('.cart-side').style.display='none';
+    const mini = document.getElementById('openCartMini');
+    mini.style.display='flex';
+    mini.onclick = ()=> {
+      // show cart as modal
+      const content = document.createElement('div');
+      content.className='modal';
+      content.style.maxWidth='520px';
+      content.innerHTML = '<button class="close" id="tmpClose">&times;</button><div style="padding:12px;"><h3>Your Cart</h3><div id="tmpCartContent"></div></div>';
+      document.body.appendChild(content);
+      document.getElementById('tmpClose').onclick = ()=> { document.body.removeChild(content); }
+      // copy the cart HTML into tmpCartContent
+      const tmp = document.getElementById('tmpCartContent');
+      tmp.appendChild(cartItems.cloneNode(true));
+      tmp.appendChild(document.querySelector('.summary').cloneNode(true));
+    }
+  } else {
+    document.querySelector('.cart-side').style.display='block';
+    document.getElementById('openCartMini').style.display='none';
+  }
+}
+window.addEventListener('resize', refreshMobileUI);
+refreshMobileUI();
+
+/* init */
+recalc();
+
+</script>
+</body>
+</html>

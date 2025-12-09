@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vibrew Login + Cafe Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    :root{
+        --accent:#b5651d;
+        --accent-dark:#8b4c15;
+        --bg:#f5f5f5;
+        --card:#ffffff;
+        --muted:#7a7a7a;
+    }
+
+    body{
+        margin:0;
+        font-family:Arial, Helvetica, sans-serif;
+        background:var(--bg);
+    }
+
+    /* Show login by default */
+    #login { display:block; }
+    #dashboard{ display:none; }
+
+    /* When #dashboard is targeted → show dashboard */
+    #dashboard:target { display:block; }
+    #dashboard:target ~ #login { display:none; }
+
+    /* ---------------- LOGIN PAGE ---------------- */
+    .login-container{
+        max-width:900px;
+        margin:50px auto;
+        display:flex;
+        gap:25px;
+        padding:20px;
+    }
+    .panel{
+        background:var(--card);
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    }
+    .brand{
+        flex:1;
+        text-align:center;
+        padding:30px;
+    }
+    .brand-logo{
+        width:90px;
+        height:90px;
+        border-radius:14px;
+        background:var(--accent);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#fff;
+        font-size:30px;
+        font-weight:bold;
+        margin:0 auto 15px;
+    }
+    .auth{ flex:1; }
+
+    input[type=radio]{ display:none; }
+
+    .tabs{
+        display:flex;
+        margin-bottom:15px;
+    }
+    .tabs label{
+        flex:1;
+        text-align:center;
+        padding:10px;
+        cursor:pointer;
+        font-weight:bold;
+        color:var(--muted);
+        border-bottom:3px solid transparent;
+    }
+    #signin:checked ~ .tabs label[for=signin],
+    #signup:checked ~ .tabs label[for=signup]{
+        color:var(--accent);
+        border-bottom:3px solid var(--accent);
+    }
+
+    .form-wrap{
+        width:100%;
+        overflow:hidden;
+    }
+    .forms{
+        width:200%;
+        display:flex;
+        transition:0.4s;
+    }
+    #signin:checked ~ .form-wrap .forms{ transform:translateX(0); }
+    #signup:checked ~ .form-wrap .forms{ transform:translateX(-50%); }
+
+    form{
+        width:50%;
+        padding:10px;
+    }
+    input, textarea, select{
+        width:100%;
+        padding:12px;
+        margin:8px 0;
+        border-radius:8px;
+        border:1px solid #ccc;
+        font-size:15px;
+    }
+    .btn{
+        width:100%;
+        padding:12px;
+        background:var(--accent);
+        border:none;
+        border-radius:8px;
+        color:#fff;
+        font-size:16px;
+        cursor:pointer;
+        margin-top:10px;
+        text-align:center;
+        display:block;
+        text-decoration:none;
+    }
+
+    .btn:hover{ background:var(--accent-dark); }
+
+    /* ---------------- DASHBOARD ---------------- */
+    .dash-container{
+        max-width:1000px;
+        margin:30px auto;
+        padding:20px;
+    }
+    .dash-header{
+        display:flex;
+        gap:15px;
+        align-items:center;
+        background:var(--card);
+        padding:15px;
+        border-radius:12px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.07);
+    }
+    .dash-logo{
+        width:80px;
+        height:80px;
+        background:var(--accent);
+        color:#fff;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:26px;
+        border-radius:12px;
+    }
+    .menu-grid{
+        margin-top:20px;
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+    .menu-item{
+        background:#fff6e6;
+        padding:12px;
+        border-radius:10px;
+        border:1px solid #e0c9a6;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+    .menu-item h3{ margin:0;color:var(--accent-dark); }
+
+    .order, .bill{
+        margin-top:20px;
+        background:var(--card);
+        padding:15px;
+        border-radius:12px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.07);
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+    }
+    table th{
+        background:var(--accent);
+        color:#fff;
+        padding:10px;
+    }
+    table td{
+        padding:10px;
+        border-bottom:1px solid #eee;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ============================= -->
+<!-- LOGIN PAGE (default visible) -->
+<!-- ============================= -->
+<div id="login">
+    <div class="login-container">
+
+        <div class="panel brand">
+            <div class="brand-logo">Vb</div>
+            <h2>Vibrew Café</h2>
+            <p>Sign in or create an account to continue.</p>
+        </div>
+
+        <div class="panel auth">
+
+            <input type="radio" name="logswitch" id="signin" checked>
+            <input type="radio" name="logswitch" id="signup">
+
+            <div class="tabs">
+                <label for="signin">Sign In</label>
+                <label for="signup">Sign Up</label>
+            </div>
+
+            <div class="form-wrap">
+                <div class="forms">
+
+                    <!-- SIGN IN -->
+                    <form>
+                        <h3>Sign In</h3>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+
+                        <a href="#dashboard" class="btn">Sign In</a>
+                    </form>
+
+                    <!-- SIGN UP -->
+                    <form>
+                        <h3>Create Account</h3>
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Create Password" required>
+                        <input type="password" placeholder="Confirm Password" required>
+
+                        <a href="#dashboard" class="btn">Create Account</a>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ============================= -->
+<!-- DASHBOARD PAGE -->
+<!-- ============================= -->
+<div id="dashboard">
+
+    <div class="dash-container">
+
+        <div class="dash-header">
+            <div class="dash-logo">Vb</div>
+            <div>
+                <h2>Vibrew Café Dashboard</h2>
+                <p>Manage menu, take orders, create bills.</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top:20px;">Menu</h3>
+        <div class="menu-grid">
+            <div class="menu-item"><h3>Cold Coffee</h3><span>₹120</span></div>
+            <div class="menu-item"><h3>Hot Coffee</h3><span>₹90</span></div>
+            <div class="menu-item"><h3>Sandwich</h3><span>₹150</span></div>
+            <div class="menu-item"><h3>Veg Burger</h3><span>₹130</span></div>
+            <div class="menu-item"><h3>Pizza Slice</h3><span>₹200</span></div>
+            <div class="menu-item"><h3>Pasta</h3><span>₹180</span></div>
+        </div>
+
+        <div class="order">
+            <h3>Place Order</h3>
+
+            <input type="text" placeholder="Customer Name">
+
+            <select>
+                <option>Cold Coffee - ₹120</option>
+                <option>Hot Coffee - ₹90</option>
+                <option>Sandwich - ₹150</option>
+                <option>Veg Burger - ₹130</option>
+                <option>Pizza Slice - ₹200</option>
+                <option>Pasta - ₹180</option>
+            </select>
+
+            <input type="number" placeholder="Quantity">
+
+            <textarea placeholder="Special Instructions"></textarea>
+        </div>
+
+        <div class="bill" id="bill">
+            <h3>Customer Bill (Sample)</h3>
+
+            <table>
+                <tr><th>Item</th><th>Rate</th><th>Qty</th><th>Total</th></tr>
+                <tr><td>Cold Coffee</td><td>₹120</td><td>2</td><td>₹240</td></tr>
+                <tr><td>Sandwich</td><td>₹150</td><td>1</td><td>₹150</td></tr>
+                <tr><th colspan="3">Grand Total</th><th>₹390</th></tr>
+            </table>
+        </div>
+
+        <a href="#login" class="btn" style="margin-top:20px;background:#c0392b">Sign Out</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

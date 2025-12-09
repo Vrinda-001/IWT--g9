@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Warm Brew Café</title>
+<style>
+/* ===== GENERAL RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    background:#f8f3ec;
+    color:#4b3b2f;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    width:100%;
+    background:#3e2723;
+    padding:20px 0;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+    letter-spacing:1px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ffcc80;
+}
+
+/* ===== HEADER SECTION ===== */
+header{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    animation:fadeIn 2s ease-in-out;
+}
+
+header h1{
+    font-size:70px;
+    color:white;
+    text-shadow:2px 2px 7px #000;
+}
+
+header p{
+    font-size:25px;
+    color:#ffe0b2;
+    margin-top:10px;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* ===== SECTION HEADINGS ===== */
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin:60px 0 20px;
+    font-weight:600;
+}
+
+/* ===== MENU SECTION ===== */
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:20px 40px;
+}
+
+.item{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.item:hover{
+    transform:translateY(-10px);
+}
+
+.item img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.item h3{
+    margin-top:15px;
+    font-size:22px;
+}
+
+.item p{
+    font-size:16px;
+    margin:10px 0;
+}
+
+.price{
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* ===== SPECIAL OFFERS ===== */
+.special-offers{
+    padding:40px;
+    background:#ffe8d6;
+    border-radius:20px;
+    margin:40px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    animation:slideUp 1.5s ease-in-out;
+}
+
+@keyframes slideUp {
+    from{transform:translateY(50px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+.offer{
+    margin:20px 0;
+    padding:20px;
+    background:#fff3e0;
+    border-left:5px solid #ff8a65;
+    border-radius:10px;
+}
+
+/* ===== BILLING SYSTEM ===== */
+.billing{
+    padding:40px;
+    background:white;
+    margin:40px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.billing input, .billing select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #c7b9a5;
+}
+
+button{
+    padding:12px 25px;
+    background:#3e2723;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#6d4c41;
+}
+
+/* ===== BIRTHDAY DISCOUNT BOX ===== */
+.birthday{
+    background:#fff3cd;
+    padding:30px;
+    margin:40px;
+    border-radius:20px;
+    border:2px dashed #ff6f00;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.02);}
+    100%{transform:scale(1);}
+}
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#3e2723;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV BAR ===== -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#offers">Special Offers</a></li>
+        <li><a href="#bill">Billing</a></li>
+    </ul>
+</nav>
+
+<!-- ===== HEADER ===== -->
+<header id="home">
+    <div>
+        <h1>☕VIBREW</h1>
+        <p>Where Every Sip Feels Like Home</p>
+    </div>
+</header>
+
+<!-- ===== MENU SECTION ===== -->
+<h2 id="menu" class="section-title">Our Café Menu</h2>
+<div class="menu">
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=60">
+        <h3>Cappuccino</h3>
+        <p>Rich espresso with steamed milk.</p>
+        <div class="price">₹150</div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?auto=format&fit=crop&w=800&q=60">
+        <h3>Chocolate Donut</h3>
+        <p>Soft and creamy with rich cocoa.</p>
+        <div class="price">₹70</div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1481391319762-47be3e72d55b?auto=format&fit=crop&w=800&q=60">
+        <h3>Cold Brew</h3>
+        <p>Smooth, bold and chilled.</p>
+        <div class="price">₹180</div>
+    </div>
+
+    <div class="item">
+        <img src="https://images.unsplash.com/photo-1464306076886-da185f6a9d0b?auto=format&fit=crop&w=800&q=60">
+        <h3>Sandwich</h3>
+        <p>Stuffed with fresh veggies & cheese.</p>
+        <div class="price">₹120</div>
+    </div>
+</div>
+
+<!-- ===== SPECIAL OFFERS ===== -->
+<h2 id="offers" class="section-title">Special Offers</h2>
+<div class="special-offers">
+    <div class="offer">
+        <h3>✨ Combo Offer</h3>
+        <p>Buy 1 Cappuccino + Donut at just <b>₹200</b>!</p>
+    </div>
+
+    <div class="offer">
+        <h3>☕ Happy Hours</h3>
+        <p>Flat 25% off on all coffee from 4PM – 7PM.</p>
+    </div>
+
+    <div class="offer">
+        <h3>🎉 Student Discount</h3>
+        <p>Show your ID and get **10% OFF**!</p>
+    </div>
+</div>
+
+<!-- ===== BIRTHDAY DISCOUNT ===== -->
+<div class="birthday">
+    <h2>🎂 Birthday Special 🎉</h2>
+    <p>Get an **exclusive 30% discount** on your total bill if today is your birthday!  
+    Just show your ID card at the counter.</p>
+</div>
+
+<!-- ===== BILLING SYSTEM ===== -->
+<h2 id="bill" class="section-title">Billing System</h2>
+<div class="billing">
+    <form>
+        <label>Customer Name</label>
+        <input type="text" placeholder="Enter customer name">
+
+        <label>Select Item</label>
+        <select>
+            <option>Cappuccino - ₹150</option>
+            <option>Donut - ₹70</option>
+            <option>Cold Brew - ₹180</option>
+            <option>Sandwich - ₹120</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" min="1" placeholder="Enter quantity">
+
+        <label>Birthday? (Yes/No)</label>
+        <select>
+            <option>No</option>
+            <option>Yes - Apply 30% discount</option>
+        </select>
+
+        <br><br>
+        <button>Generate Bill</button>
+    </form>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    © 2025 Warm Brew Café | Made with ♥
+</footer>
+
+</body>
+</html>

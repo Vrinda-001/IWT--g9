@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="9-09-25.html" method="post">
+        <label>Firstname:</label>
+        <input type="text"> <br>
+        <hr>
+        First Name: <input type="text"> <br>
+
+        <label>Password:</label> <input type="password"> <br>
+
+        First name: <br> <input type="text"> <br>
+        Last name: <br> <input type="text"> <br>
+        <hr>
+        <label>Text Area:</label> <textarea minlenght="3" maxlength="20"></textarea> <br>
+        <hr>
+        <input type="checkbox" Name="C++"> C++ <br>
+        <input type="checkbox" Name="C#"> C# <br>
+        <input type="checkbox" Name="JAVA"> JAVA <br>
+        <hr>
+        <input type="radio" Name="IWT"> IWT <br>
+        <input type="radio" Name="Python"> Python <br>
+        Fcs <input type="radio" Name="Fcs"> <br>
+
+        <!-- <select></select> drop down box -->
+        <hr>
+        <select>
+            <option>C++</option>
+            <option>JAVA</option>
+            <option>HTML</option>
+        </select>
+
+        <br>
+        <hr>
+
+        <select>
+            <option>C++</option>
+            <option>JAVA</option>
+            <option selected>HTML</option>
+        </select>
+
+        <br>
+        <hr>
+
+        Select a file to upload: <input type="file">
+        <br>
+        <hr>
+        <input type="button"> <br>
+        <input type="button" value="submit"> <br>
+        <input type="button" value="ok"> <br>
+        <input type="submit"> <br>
+        <input type="reset"> <br>
+        <hr>
+
+        <h1>16-09-25</h1>
+
+        <input type="image" name="imagebutton" src="Pasta.jpeg" width="400" height="400">
+        <!--form men action and method --> <br>
+        <hr>
+
+        DOB: <input type="date">
+        <input type="submit"> <br>
+        <hr>
+
+       Range: <input type="range">  
+
+    </form>
+
+    <h1>The input required attribute</h1>
+    <form action="9-09-25.html">
+
+        <fieldset>
+            <legend>Personal information:</legend>
+            <label>FIRSTname:</label>
+            <input type="text" name="firstname" required> <br>
+            <!--It won't let you submit if the box is not filled-->
+            <br>
+            <label>Lastname:</label>
+            <input type="text" name="lastname" value="Kalra" readonly>
+            <!--won't be able to type anything. the value before readonly will only be visible-->
+            <br>
+            <input type="submit">
+        </fieldset>    
+
+    </form>
+    <br>
+    <hr>
+
+    <form>
+        <h1>The fieldset element</h1>
+        <form action="1-09-25.html">
+            <fieldset> <!--Border-->
+                <legend> Personalia:</legend> <!--Border heading-->
+                <label>First name:</label>
+                <input type="text" name="First name"><br> <br>
+                <label>Last name:</label>
+                <input type="text" name="Last name"> <br> <br>
+                <label>Email:</label>
+                <input type="email" name="email"><br> <br>
+                Birthday: <input type="date" id="birthday" name="birthday"> <br> <br>
+                <input type="submit" >
+            </fieldset>
+        </form>
+    </form>
+
+</body>
+
+</html>
